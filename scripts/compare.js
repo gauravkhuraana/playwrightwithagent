@@ -33,6 +33,17 @@ async function withoutWebMcp(page) {
   return { read, actions }
 }
 
+/** Tools are registered just after the page loads. Gives up after 10 seconds. */
+async function waitForTools(page) {
+  const deadline = Date.now() + 10_000
+  while (Date.now() < deadline) {
+    const tools = await page.webmcp.tools()
+    if (tools.some(tool => tool.name === 'add_to_cart')) return tools
+    await page.waitForTimeout(100)
+  }
+  throw new Error('The practice site did not offer the add_to_cart tool within 10 seconds.')
+}
+
 async function withWebMcp(page) {
   let read = 0
   let actions = 0
@@ -43,8 +54,7 @@ async function withWebMcp(page) {
     return result
   }
 
-  let tools = []
-  while (!tools.some(tool => tool.name === 'add_to_cart')) tools = await page.webmcp.tools()
+  const tools = await waitForTools(page)
   read += JSON.stringify(tools).length
   await call('login_demo_user')
   const { products } = await call('search_products', { query: 'playwright' })
