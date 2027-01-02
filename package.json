@@ -1,18 +1,19 @@
 {
-  "name": "playwright-gauravkhurana-test",
+  "name": "playwrightwithagent",
   "version": "1.0.0",
-  "description": "Playwright test for gauravkhurana.in",
-  "main": "index.js",
+  "private": true,
+  "description": "The same task with and without WebMCP, side by side, in Playwright",
+  "type": "module",
   "scripts": {
     "test": "playwright test",
-    "test:headed": "playwright test --headed",
-    "test:debug": "playwright test --debug",
-    "install-browsers": "playwright install"
+    "test:without": "playwright test without-webmcp --headed",
+    "test:with": "playwright test with-webmcp --headed",
+    "test:blind-spot": "playwright test blind-spot --headed",
+    "compare": "node scripts/compare.js"
   },
+  "author": "Gaurav Khurana",
+  "license": "MIT",
   "devDependencies": {
-    "@playwright/test": "^1.40.0"
-  },
-  "keywords": ["playwright", "testing", "automation"],
-  "author": "",
-  "license": "ISC"
+    "@playwright/test": "1.65.2"
+  }
 }
